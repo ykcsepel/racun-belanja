@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Daftar produk bernomor dari video. Cari nomornya, klik, langsung ke Shopee." />
+    <link rel="icon" href="data:," />
+    <title>Racun Belanja Harian — Daftar Link Produk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f5f7;
+        --surface: #ffffff;
+        --surface-2: #eef0f3;
+        --ink: #191c20;
+        --muted: #5d6570;
+        --line: #e2e5ea;
+        --accent: #e8461c;
+        --accent-ink: #ffffff;
+        --accent-soft: #fdeee9;
+        --teal: #0c7a6d;
+        --teal-soft: #e2f2ef;
+        --placeholder-bg: #eceff3;
+        --placeholder-line: #dde3ea;
+        --shadow: 0 1px 2px rgba(20, 24, 30, .05), 0 8px 24px -18px rgba(20, 24, 30, .35);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #111317;
+          --surface: #1b1e24;
+          --surface-2: #242830;
+          --ink: #f2f3f5;
+          --muted: #a4abb6;
+          --line: #2d323c;
+          --accent: #ff6a3d;
+          --accent-ink: #1d0e06;
+          --accent-soft: #3a2015;
+          --teal: #3ec9b6;
+          --teal-soft: #17322d;
+          --placeholder-bg: #23272f;
+          --placeholder-line: #2e343f;
+          --shadow: 0 1px 2px rgba(0,0,0,.4), 0 10px 26px -18px rgba(0,0,0,.8);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.5;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.5rem; font: inherit; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+
+      /* ---------- Hero ---------- */
+      .hero { padding: 34px 0 20px; }
+      .hero-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+      .hero h1 { margin: 0; font-size: clamp(30px, 6vw, 46px); line-height: 1.08; font-weight: 800; letter-spacing: -.02em; }
+      .hero h1 .hl { color: var(--accent); }
+      .hero p.lead { margin: 12px 0 0; color: var(--muted); font-size: 16px; max-width: 52ch; }
+      .hero p.lead strong { color: var(--ink); }
+      .stats { display: flex; gap: 10px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 12px 18px; text-align: center; min-width: 104px; box-shadow: var(--shadow);
+      }
+      .stat b { display: block; font-size: 26px; line-height: 1.1; font-weight: 800; }
+      .stat span { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+      .steps {
+        margin: 22px 0 0; padding: 14px 18px; list-style: none;
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        display: flex; flex-wrap: wrap; gap: 10px 34px; box-shadow: var(--shadow);
+      }
+      .steps li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; font-weight: 600; }
+      .steps .n {
+        flex: none; width: 26px; height: 26px; border-radius: 50%;
+        background: var(--teal-soft); color: var(--teal);
+        display: grid; place-items: center; font-size: 13.5px; font-weight: 800;
+      }
+      .steps li small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+
+      /* ---------- Toolbar ---------- */
+      .toolbar {
+        position: sticky; top: 0; z-index: 20;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        padding: 14px 0 12px; margin-top: 10px;
+      }
+      .search-row { display: flex; gap: 10px; }
+      .search {
+        flex: 1; display: flex; align-items: center; gap: 10px;
+        background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px;
+        padding: 0 8px 0 18px; box-shadow: var(--shadow);
+      }
+      .search:focus-within { border-color: var(--accent); }
+      .search svg { flex: none; color: var(--muted); }
+      .search input {
+        flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink);
+        font-size: 16px; font-weight: 600; padding: 12px 0;
+      }
+      .search input::placeholder { color: var(--muted); font-weight: 500; }
+      .search input::-webkit-search-cancel-button { display: none; }
+      .clear-btn {
+        flex: none; border: 0; cursor: pointer; border-radius: 999px;
+        background: var(--surface-2); color: var(--muted);
+        width: 36px; height: 36px; min-height: 36px; display: none; place-items: center; font-size: 16px;
+      }
+      .clear-btn.show { display: grid; }
+      .sort {
+        flex: none; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface);
+        color: var(--ink); font-weight: 600; font-size: 14px; padding: 0 14px; cursor: pointer; box-shadow: var(--shadow);
+      }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+      .chip {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 999px; padding: 7px 16px; font-size: 14px; font-weight: 700; cursor: pointer;
+        min-height: 40px; transition: background .15s, border-color .15s, color .15s;
+      }
+      .chip .count { color: var(--muted); font-weight: 600; font-size: 12.5px; margin-left: 4px; }
+      .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .chip[aria-pressed="true"] .count { color: inherit; opacity: .65; }
+      .result-line { margin: 14px 2px 0; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+      .result-line strong { color: var(--ink); }
+
+      /* ---------- Grid & cards ---------- */
+      .grid {
+        display: grid; gap: 14px; padding: 14px 0 8px;
+        grid-template-columns: repeat(2, 1fr);
+      }
+      @media (min-width: 720px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+      @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+      .card {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--shadow);
+      }
+      .thumb { position: relative; aspect-ratio: 1 / 1; background: var(--placeholder-bg); }
+      .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .thumb .ph {
+        position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+        background:
+          repeating-linear-gradient(45deg, transparent 0 14px, var(--placeholder-line) 14px 15px),
+          var(--placeholder-bg);
+        color: var(--muted); padding: 16px;
+      }
+      .ph .ph-icon {
+        width: 56px; height: 56px; margin: 0 auto 8px; border-radius: 50%;
+        background: var(--surface); display: grid; place-items: center; color: var(--accent);
+      }
+      .ph p { margin: 0; font-size: 12.5px; font-weight: 700; }
+      .badge-no {
+        position: absolute; top: 10px; left: 10px; z-index: 2;
+        background: var(--accent); color: #fff; font-weight: 800; font-size: 15px;
+        padding: 5px 12px; border-radius: 999px; box-shadow: 0 4px 14px -4px rgba(0,0,0,.45);
+        letter-spacing: .01em;
+      }
+      @media (prefers-color-scheme: dark) { .badge-no { color: #fff; } }
+      .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+      .card-cat { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
+      .card-name {
+        margin: 0; font-size: 15px; font-weight: 700; line-height: 1.35;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        min-height: 2.7em;
+      }
+      .card-price { font-size: 17px; font-weight: 800; color: var(--accent); margin-top: auto; padding-top: 4px; }
+      .card-price small { font-size: 12px; font-weight: 600; color: var(--muted); }
+      .buy {
+        margin-top: 8px; display: flex; align-items: center; justify-content: center; gap: 7px;
+        background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; font-size: 14.5px;
+        border-radius: 12px; padding: 12px 10px; min-height: 46px; text-align: center;
+        transition: filter .15s, transform .1s;
+      }
+      .buy:hover { filter: brightness(1.07); }
+      .buy:active { transform: scale(.985); }
+      .buy.disabled { background: var(--surface-2); color: var(--muted); cursor: not-allowed; }
+
+      .empty {
+        grid-column: 1 / -1; text-align: center; padding: 48px 20px;
+        background: var(--surface); border: 1.5px dashed var(--line); border-radius: var(--radius);
+      }
+      .empty h2 { margin: 0 0 6px; font-size: 19px; }
+      .empty p { margin: 0 auto 16px; color: var(--muted); max-width: 42ch; font-size: 14.5px; }
+      .btn {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: 12px; padding: 10px 18px; font-weight: 700; font-size: 14.5px; cursor: pointer; min-height: 44px;
+      }
+      .btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+      .btn:hover { filter: brightness(1.05); }
+
+      /* ---------- Owner ---------- */
+      .owner { margin: 30px 0 0; }
+      .owner details {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+      }
+      .owner summary {
+        cursor: pointer; padding: 16px 20px; font-weight: 800; font-size: 15.5px; list-style: none;
+        display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      }
+      .owner summary::-webkit-details-marker { display: none; }
+      .owner summary .chev { color: var(--muted); transition: transform .2s; flex: none; }
+      .owner details[open ] summary .chev { transform: rotate(180deg); }
+      .owner-body { padding: 0 20px 20px; border-top: 1px solid var(--line); }
+      .owner-body h3 { margin: 18px 0 8px; font-size: 15px; }
+      .owner-body p, .owner-body li { font-size: 14.5px; color: var(--muted); }
+      .owner-body p strong, .owner-body li strong { color: var(--ink); }
+      .owner-body ol { margin: 8px 0; padding-left: 22px; display: grid; gap: 6px; }
+      .owner-body code {
+        background: var(--surface-2); border-radius: 6px; padding: 1px 7px;
+        font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; color: var(--ink);
+      }
+      .owner-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+      .file-label {
+        display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+        background: var(--accent); color: #fff; font-weight: 800; font-size: 14.5px;
+        border-radius: 12px; padding: 11px 18px; min-height: 46px;
+      }
+      .file-label input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+      .file-label:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+      .status { margin-top: 14px; font-size: 14px; font-weight: 600; display: none; padding: 12px 16px; border-radius: 12px; }
+      .status.ok { display: block; background: var(--teal-soft); color: var(--teal); }
+      .status.err { display: block; background: var(--accent-soft); color: var(--accent); }
+
+      footer { margin: 34px 0 0; padding: 22px 0 40px; border-top: 1px solid var(--line); }
+      footer p { margin: 0 0 8px; font-size: 13px; color: var(--muted); max-width: 72ch; }
+      footer p:last-child { margin-bottom: 0; }
+
+      @media (max-width: 560px) {
+        .hero { padding: 20px 0 12px; }
+        .hero p.lead { font-size: 15px; margin-top: 8px; }
+        .stats { width: 100%; }
+        .stat { flex: 1; padding: 8px 12px; }
+        .stat b { font-size: 21px; }
+        .steps { margin-top: 14px; padding: 12px 16px; }
+        .steps li { font-size: 13.5px; }
+        .search-row { flex-direction: column; }
+        .sort { align-self: flex-start; }
+        .steps { gap: 12px; }
+        .steps li { flex: 1 1 100%; }
+        .card-name { font-size: 14px; }
+        .card-price { font-size: 15.5px; }
+        .buy { font-size: 13.5px; padding: 11px 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <div class="hero-top">
+          <div>
+            <h1>Racun Belanja <span class="hl">Harian</span></h1>
+            <p class="lead">
+              Semua produk dari video ada di daftar ini, masing-masing punya nomor.
+              Caption video menyebut <strong>“link nomor sekian”</strong> — ketik nomornya
+              di pencarian, lalu klik tombolnya.
+            </p>
+          </div>
+          <div class="stats" aria-label="Ringkasan daftar">
+            <div class="stat"><b id="stat-total">–</b><span>produk</span></div>
+            <div class="stat"><b id="stat-cat">–</b><span>kategori</span></div>
+          </div>
+        </div>
+        <ol class="steps">
+          <li><span class="n">1</span><span>Lihat nomor di caption video<small>misalnya “link nomor 1”</small></span></li>
+          <li><span class="n">2</span><span>Ketik nomornya di pencarian<small>atau cari nama produknya</small></span></li>
+          <li><span class="n">3</span><span>Klik “Lihat di Shopee”<small>langsung ke halaman produk</small></span></li>
+        </ol>
+      </header>
+
+      <div class="toolbar">
+        <div class="search-row">
+          <label class="search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="search" type="search" inputmode="search" autocomplete="off"
+              placeholder="Cari nomor atau nama… contoh: 1 atau jas hujan"
+              aria-label="Cari produk berdasarkan nomor atau nama" />
+            <button class="clear-btn" id="clear" type="button" aria-label="Hapus pencarian">✕</button>
+          </label>
+          <select class="sort" id="sort" aria-label="Urutkan produk">
+            <option value="no">Urut nomor</option>
+            <option value="price-asc">Harga termurah</option>
+            <option value="price-desc">Harga termahal</option>
+            <option value="name">Nama A–Z</option>
+          </select>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+        <p class="result-line" id="result-line" aria-live="polite"></p>
+      </div>
+
+      <section class="grid" id="grid" aria-label="Daftar produk"></section>
+
+      <section class="owner">
+        <details>
+          <summary>
+            Untuk pemilik halaman: impor CSV &amp; perbarui daftar
+            <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="owner-body">
+            <h3>Cara memperbarui daftar dari CSV Shopee Affiliate</h3>
+            <ol>
+              <li>Unduh CSV produk dari dashboard Shopee Affiliate (atau buat CSV sendiri dengan kolom <code>nomor, nama, harga, link, gambar, kategori</code> — pemisah koma atau titik koma sama-sama bisa, nama kolom Inggris seperti <code>name, price, url, image, category</code> juga dikenali).</li>
+              <li>Impor file-nya di bawah. Daftar di halaman langsung berganti sebagai <strong>pratinjau</strong> — cek nomor, harga, dan link-nya. Impor ini hanya di browser ini, belum tersimpan untuk pengunjung.</li>
+              <li>Klik <strong>Unduh products.json</strong>, lalu ganti file <code>assets/products.json</code> halaman ini dengan hasil unduhan itu (kalau hosting sendiri, letakkan <code>products.json</code> sejajar <code>index.html</code>). Setelah itu daftar baru tampil untuk semua pengunjung.</li>
+              <li>Di caption video cukup tulis nomornya, misalnya: <strong>“Link nomor 1 ada di bio, cari nomornya di halaman.”</strong> Nomor mengikuti urutan baris CSV, jadi jangan mengubah urutan produk lama agar caption video lama tetap benar.</li>
+            </ol>
+            <p>Link affiliate ditempel apa adanya dari CSV — halaman ini tidak mengubah, menyingkat, atau memasking link tersebut. Kolom <code>gambar</code> boleh kosong; kartu akan menampilkan placeholder.</p>
+            <div class="owner-actions">
+              <label class="file-label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4 4m-4-4L8 8"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+                Impor CSV
+                <input type="file" id="csv-file" accept=".csv,text/csv,text/plain" />
+              </label>
+              <button class="btn primary" id="download-json" type="button">Unduh products.json</button>
+              <button class="btn" id="download-csv" type="button">Unduh CSV daftar saat ini</button>
+              <button class="btn" id="reset" type="button">Kembalikan daftar awal</button>
+            </div>
+            <p class="status" id="import-status" aria-live="polite"></p>
+          </div>
+        </details>
+      </section>
+
+      <footer>
+        <p>Harga dan stok bisa berubah sewaktu-waktu mengikuti halaman produk di Shopee. Harga yang tampil di sini adalah harga saat produk dimasukkan ke daftar.</p>
+        <p>Link di halaman ini adalah link affiliate: kalau kamu berbelanja lewat link tersebut, pemilik halaman bisa menerima komisi dari Shopee tanpa biaya tambahan untukmu. Terima kasih sudah mendukung!</p>
+      </footer>
+    </main>
+
+    <script>
+      /* Muse shopping: opens a product's details in the Muse app showing this page.
+   Keep this file unchanged; /opt/muse/assets/artifacts/references/product-cards.md
+   describes its API. Where no Muse app can open the details (a plain browser,
+   a shared copy), product links open the merchant page. */
+(function () {
+  "use strict";
+  if (window.museShopping) return;
+
+  var MAX_PRODUCT_JSON_LENGTH = 16384;
+  var webHostOpensProducts = false;
+  var boundProducts = new WeakMap();
+
+  // The web app announces what it handles once the page loads, so a page in
+  // any other frame never posts a request nobody will answer.
+  if (window.parent !== window) {
+    window.addEventListener("message", function (event) {
+      if (event.source !== window.parent) return;
+      var data = event.data;
+      if (!data || data.type !== "hatch:space:capabilities" || data.version !== 1) return;
+      webHostOpensProducts =
+        Array.isArray(data.capabilities) && data.capabilities.indexOf("open_product") !== -1;
+    });
+  }
+
+  function iosHandler() {
+    var webkit = window.webkit;
+    return (webkit && webkit.messageHandlers && webkit.messageHandlers.hatchSpacesShoppingKit) || null;
+  }
+
+  function androidBridge() {
+    var bridge = window._fwaSpacesShoppingKit;
+    return bridge && typeof bridge.openProduct === "function" ? bridge : null;
+  }
+
+  function canOpenProduct() {
+    return iosHandler() !== null || androidBridge() !== null || webHostOpensProducts;
+  }
+
+  function productJson(product) {
+    if (!product || typeof product !== "object") return null;
+    if (typeof product.name !== "string" || typeof product.url !== "string") return null;
+    if (!/^https?:\/\//i.test(product.url)) return null;
+    // Clients decode the record as a widget card, which needs absolute links.
+    if (product.image_url != null && product.image_url !== "" &&
+        !(typeof product.image_url === "string" && /^https?:\/\//i.test(product.image_url))) {
+      return null;
+    }
+    var json = JSON.stringify(product);
+    return json.length <= MAX_PRODUCT_JSON_LENGTH ? json : null;
+  }
+
+  function openProduct(product) {
+    var json = productJson(product);
+    if (json === null) {
+      return Promise.reject(new DOMException("Not a product card", "DataError"));
+    }
+    var handler = iosHandler();
+    if (handler !== null) {
+      return Promise.resolve(
+        handler.postMessage({ action: "open_product", product: JSON.parse(json) })
+      ).then(function () {});
+    }
+    var bridge = androidBridge();
+    if (bridge !== null) {
+      var result;
+      try {
+        result = bridge.openProduct(String(window.__fbAndroidBridgeAuthToken || ""), json);
+      } catch (error) {
+        result = null;
+      }
+      return result === "ok"
+        ? Promise.resolve()
+        : Promise.reject(new DOMException("Muse could not open the product", "AbortError"));
+    }
+    if (webHostOpensProducts) {
+      window.parent.postMessage(
+        { type: "hatch:space:open-product", version: 1, product: JSON.parse(json) },
+        "*"
+      );
+      return Promise.resolve();
+    }
+    return Promise.reject(new DOMException("No Muse app can open products here", "NotSupportedError"));
+  }
+
+  function bindProduct(element, product) {
+    boundProducts.set(element, product);
+  }
+
+  function boundProductFor(target) {
+    for (var node = target; node && node !== document; node = node.parentNode) {
+      if (boundProducts.has(node)) return { element: node, product: boundProducts.get(node) };
+    }
+    return null;
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button !== 0) return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var bound = boundProductFor(event.target);
+    if (bound === null || !canOpenProduct()) return;
+    event.preventDefault();
+    openProduct(bound.product).catch(function () {
+      window.open(bound.product.url, "_blank", "noopener");
+    });
+  });
+
+  Object.defineProperty(window, "museShopping", {
+    value: Object.freeze({
+      get canOpenProduct() {
+        return canOpenProduct();
+      },
+      openProduct: openProduct,
+      bindProduct: bindProduct
+    })
+  });
+})();
+    </script>
+    <script>
+      (function () {
+        "use strict";
+
+        var FALLBACK = [
+          { no: 1, name: "Jas Hujan Hoodie PVC Anti Rembes Margon", price: 55000, category: "Jas Hujan", url: "https://s.shopee.co.id/7AgFIIEFd0", image: "" },
+          { no: 2, name: "Jas Hujan Wanita Setelan ENJEBE", price: 75000, category: "Jas Hujan", url: "", image: "" }
+        ];
+
+        var products = FALLBACK.slice();
+        var initialProducts = FALLBACK.slice();
+        var activeCategory = "Semua";
+        var query = "";
+        var sortMode = "no";
+
+        var grid = document.getElementById("grid");
+        var chipsEl = document.getElementById("chips");
+        var searchEl = document.getElementById("search");
+        var clearBtn = document.getElementById("clear");
+        var sortEl = document.getElementById("sort");
+        var resultLine = document.getElementById("result-line");
+        var statusEl = document.getElementById("import-status");
+
+        function esc(s) {
+          return String(s == null ? "" : s)
+            .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        function formatPrice(p) {
+          if (p == null || p === "" || !(Number(p) > 0)) return null;
+          return "Rp" + Number(p).toLocaleString("id-ID");
+        }
+
+        function categories() {
+          var seen = [], counts = {};
+          products.forEach(function (p) {
+            var c = (p.category || "Lainnya").trim() || "Lainnya";
+            if (!counts[c]) { counts[c] = 0; seen.push(c); }
+            counts[c]++;
+          });
+          return seen.map(function (c) { return { name: c, count: counts[c] }; });
+        }
+
+        function matches(p) {
+          if (activeCategory !== "Semua" && (p.category || "Lainnya") !== activeCategory) return false;
+          var q = query.trim().toLowerCase();
+          if (!q) return true;
+          var numMatch = q.match(/^(?:no\.?|nomor|#)?\s*(\d+)$/);
+          if (numMatch && Number(numMatch[1]) === Number(p.no)) return true;
+          var hay = (p.name + " " + (p.category || "") + " no " + p.no).toLowerCase();
+          return q.split(/\s+/).every(function (tok) { return hay.indexOf(tok) !== -1; });
+        }
+
+        function visible() {
+          var list = products.filter(matches);
+          if (sortMode === "price-asc") list.sort(function (a, b) { return (a.price || Infinity) - (b.price || Infinity); });
+          else if (sortMode === "price-desc") list.sort(function (a, b) { return (b.price || 0) - (a.price || 0); });
+          else if (sortMode === "name") list.sort(function (a, b) { return a.name.localeCompare(b.name, "id"); });
+          else list.sort(function (a, b) { return a.no - b.no; });
+          return list;
+        }
+
+        var BAG_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>';
+        var EXT_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
+        function cardHtml(p) {
+          var price = formatPrice(p.price);
+          var thumb;
+          if (p.image && /^https?:\/\//i.test(p.image)) {
+            thumb = '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy" />';
+          } else {
+            thumb = '<div class="ph"><div><div class="ph-icon">' + BAG_SVG + '</div><p>Foto produk menyusul</p></div></div>';
+          }
+          var action;
+          if (p.url && /^https?:\/\//i.test(p.url)) {
+            action = '<a class="buy" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer sponsored" data-no="' + p.no + '">Lihat di Shopee ' + EXT_SVG + '</a>';
+          } else {
+            action = '<span class="buy disabled" aria-disabled="true">Link menyusul</span>';
+          }
+          return '<article class="card">' +
+            '<div class="thumb"><span class="badge-no">No. ' + p.no + '</span>' + thumb + '</div>' +
+            '<div class="card-body">' +
+              '<span class="card-cat">' + esc(p.category || "Lainnya") + '</span>' +
+              '<h2 class="card-name">' + esc(p.name) + '</h2>' +
+              '<div class="card-price">' + (price ? esc(price) : '<small>Cek harga di Shopee</small>') + '</div>' +
+              action +
+            '</div></article>';
+        }
+
+        function render() {
+          var cats = categories();
+          if (activeCategory !== "Semua" && !cats.some(function (c) { return c.name === activeCategory; })) {
+            activeCategory = "Semua";
+          }
+          var chipHtml = '<button type="button" class="chip" data-cat="Semua" aria-pressed="' + (activeCategory === "Semua") + '">Semua<span class="count">' + products.length + '</span></button>';
+          cats.forEach(function (c) {
+            chipHtml += '<button type="button" class="chip" data-cat="' + esc(c.name) + '" aria-pressed="' + (activeCategory === c.name) + '">' + esc(c.name) + '<span class="count">' + c.count + '</span></button>';
+          });
+          chipsEl.innerHTML = chipHtml;
+
+          document.getElementById("stat-total").textContent = products.length;
+          document.getElementById("stat-cat").textContent = cats.length;
+
+          var list = visible();
+          if (!list.length) {
+            grid.innerHTML = '<div class="empty"><h2>Tidak ketemu</h2>' +
+              '<p>Coba cek lagi nomornya di caption video, atau cari dengan kata lain. Misalnya ketik nomornya saja, seperti <strong>1</strong>.</p>' +
+              '<button type="button" class="btn primary" id="empty-reset">Tampilkan semua produk</button></div>';
+            var r = document.getElementById("empty-reset");
+            if (r) r.addEventListener("click", resetFilters);
+          } else {
+            grid.innerHTML = list.map(cardHtml).join("");
+            // Broken product photos fall back to the placeholder.
+            grid.querySelectorAll(".thumb img").forEach(function (img) {
+              img.addEventListener("error", function () {
+                var wrap = document.createElement("div");
+                wrap.className = "ph";
+                wrap.innerHTML = '<div><div class="ph-icon">' + BAG_SVG + '</div><p>Foto produk menyusul</p></div>';
+                img.replaceWith(wrap);
+              });
+            });
+            // Muse product details for the owner; shared copies open Shopee.
+            if (window.museShopping && window.museShopping.bindProduct) {
+              grid.querySelectorAll("a.buy[data-no]").forEach(function (a) {
+                var p = products.find(function (x) { return String(x.no) === a.getAttribute("data-no"); });
+                if (!p || !p.url) return;
+                var price = formatPrice(p.price);
+                var record = {
+                  type: "browser",
+                  citation_id: "produk-no-" + p.no,
+                  url: p.url,
+                  name: p.name,
+                  image_url: (p.image && /^https?:\/\//i.test(p.image)) ? p.image : null,
+                  retailer_name: "Shopee"
+                };
+                if (price) { record.price = price; record.currency = "IDR"; }
+                window.museShopping.bindProduct(a, record);
+              });
+            }
+          }
+
+          var label = "Menampilkan <strong>" + list.length + "</strong> dari <strong>" + products.length + "</strong> produk";
+          if (activeCategory !== "Semua") label += " di kategori <strong>" + esc(activeCategory) + "</strong>";
+          if (query.trim()) label += " untuk pencarian <strong>“" + esc(query.trim()) + "”</strong>";
+          resultLine.innerHTML = label;
+          clearBtn.classList.toggle("show", !!query);
+        }
+
+        function resetFilters() {
+          query = ""; activeCategory = "Semua";
+          searchEl.value = "";
+          render();
+        }
+
+        searchEl.addEventListener("input", function () { query = searchEl.value; render(); });
+        clearBtn.addEventListener("click", function () { query = ""; searchEl.value = ""; render(); searchEl.focus(); });
+        sortEl.addEventListener("change", function () { sortMode = sortEl.value; render(); });
+        chipsEl.addEventListener("click", function (e) {
+          var btn = e.target.closest(".chip");
+          if (!btn) return;
+          activeCategory = btn.getAttribute("data-cat");
+          render();
+        });
+
+        /* ---------- CSV import (owner, local only) ---------- */
+        var ALIASES = {
+          no: ["no", "nomor", "number", "id", "no produk"],
+          name: ["nama", "nama produk", "nama item", "nama barang", "produk", "name", "product name", "item name", "title", "judul"],
+          price: ["harga", "harga produk", "harga item", "price", "product price", "item price", "current price", "sale price", "harga jual"],
+          url: ["link", "url", "link affiliate", "affiliate link", "link produk", "product link", "item link", "url produk", "link item", "offer link", "deep link", "link shopee", "shopee link"],
+          image: ["gambar", "gambar produk", "foto", "url gambar", "image", "image url", "product image", "item image", "image_url", "photo", "photo url", "thumbnail"],
+          category: ["kategori", "kategori produk", "category", "product category", "niche", "koleksi", "collection"]
+        };
+
+        function normHeader(h) {
+          return String(h || "").toLowerCase().trim().replace(/[_-]+/g, " ").replace(/\s+/g, " ");
+        }
+
+        function parseCsv(text) {
+          text = text.replace(/^\uFEFF/, "");
+          var firstLine = text.split(/\r?\n/).filter(function (l) { return l.trim(); })[0] || "";
+          var delim = (firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",";
+          var rows = [], row = [], field = "", inQuotes = false;
+          for (var i = 0; i < text.length; i++) {
+            var ch = text[i];
+            if (inQuotes) {
+              if (ch === '"') {
+                if (text[i + 1] === '"') { field += '"'; i++; }
+                else inQuotes = false;
+              } else field += ch;
+            } else if (ch === '"') inQuotes = true;
+            else if (ch === delim) { row.push(field); field = ""; }
+            else if (ch === "\n" || ch === "\r") {
+              if (ch === "\r" && text[i + 1] === "\n") i++;
+              row.push(field); field = "";
+              if (row.some(function (c) { return c.trim() !== ""; })) rows.push(row);
+              row = [];
+            } else field += ch;
+          }
+          row.push(field);
+          if (row.some(function (c) { return c.trim() !== ""; })) rows.push(row);
+          return rows;
+        }
+
+        function parsePrice(raw) {
+          if (raw == null) return null;
+          var s = String(raw).trim().replace(/rp\.?/i, "").replace(/\s/g, "");
+          if (!s) return null;
+          if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+          else if (/^\d+,\d+$/.test(s)) s = s.replace(",", ".");
+          var n = parseFloat(s.replace(/[^0-9.]/g, ""));
+          return isFinite(n) && n > 0 ? Math.round(n) : null;
+        }
+
+        function csvToProducts(text) {
+          var rows = parseCsv(text);
+          if (rows.length < 2) throw new Error("CSV kosong atau hanya berisi judul kolom.");
+          var headers = rows[0].map(normHeader);
+          var col = {};
+          Object.keys(ALIASES).forEach(function (key) {
+            col[key] = headers.findIndex(function (h) { return ALIASES[key].indexOf(h) !== -1; });
+          });
+          if (col.name === -1) {
+            throw new Error("Kolom nama produk tidak ditemukan. Judul kolom yang terbaca: " + rows[0].join(", ") + ". Pakai kolom nama, harga, link, gambar, kategori (atau name, price, url, image, category).");
+          }
+          var out = [], skipped = 0;
+          rows.slice(1).forEach(function (r, idx) {
+            var get = function (key) { return col[key] >= 0 ? String(r[col[key]] || "").trim() : ""; };
+            var name = get("name");
+            if (!name) { skipped++; return; }
+            var url = get("url");
+            var image = get("image");
+            out.push({
+              no: parseInt(get("no"), 10) || (idx + 1),
+              name: name,
+              price: parsePrice(get("price")),
+              category: get("category") || "Lainnya",
+              url: /^https?:\/\//i.test(url) ? url : "",
+              image: /^https?:\/\//i.test(image) ? image : ""
+            });
+          });
+          if (!out.length) throw new Error("Tidak ada baris produk yang bisa dibaca dari CSV itu.");
+          // Numbers must be unique for captions; renumber in row order if not.
+          var seen = {}, dup = false;
+          out.forEach(function (p) { if (seen[p.no]) dup = true; seen[p.no] = true; });
+          if (dup) out.forEach(function (p, i) { p.no = i + 1; });
+          out.sort(function (a, b) { return a.no - b.no; });
+          return { products: out, skipped: skipped };
+        }
+
+        function setStatus(msg, ok) {
+          statusEl.textContent = msg;
+          statusEl.className = "status " + (ok ? "ok" : "err");
+        }
+
+        document.getElementById("csv-file").addEventListener("change", function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          file.text().then(function (text) {
+            try {
+              var res = csvToProducts(text);
+              products = res.products;
+              activeCategory = "Semua"; query = ""; searchEl.value = "";
+              render();
+              var noLink = products.filter(function (p) { return !p.url; }).length;
+              setStatus("Pratinjau aktif: " + products.length + " produk dari " + file.name +
+                (res.skipped ? ", " + res.skipped + " baris tanpa nama dilewati" : "") +
+                (noLink ? ", " + noLink + " produk belum punya link" : "") +
+                ". Kalau sudah benar, unduh products.json dan ganti file data:application/json;base64,W3siY2F0ZWdvcnkiOiJKYXMgSHVqYW4iLCJpbWFnZSI6IiIsIm5hbWUiOiJKYXMgSHVqYW4gSG9vZGllIFBWQyBBbnRpIFJlbWJlcyBNYXJnb24iLCJubyI6MSwicHJpY2UiOjU1MDAwLCJ1cmwiOiJodHRwczovL3Muc2hvcGVlLmNvLmlkLzdBZ0ZJSUVGZDAifSx7ImNhdGVnb3J5IjoiSmFzIEh1amFuIiwiaW1hZ2UiOiIiLCJuYW1lIjoiSmFzIEh1amFuIFdhbml0YSBTZXRlbGFuIEVOSkVCRSIsIm5vIjoyLCJwcmljZSI6NzUwMDAsInVybCI6IiJ9XQ== agar tampil untuk pengunjung.", true);
+              document.querySelector(".toolbar").scrollIntoView({ behavior: "smooth", block: "start" });
+            } catch (err) {
+              setStatus("Impor gagal: " + err.message, false);
+            }
+            e.target.value = "";
+          }).catch(function () {
+            setStatus("File tidak bisa dibaca. Pastikan file-nya CSV teks biasa.", false);
+          });
+        });
+
+        function download(filename, content, type) {
+          var blob = new Blob([content], { type: type });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+        }
+
+        document.getElementById("download-json").addEventListener("click", function () {
+          download("products.json", JSON.stringify(products, null, 2), "application/json");
+          setStatus("products.json terunduh (" + products.length + " produk). Ganti file data:application/json;base64,W3siY2F0ZWdvcnkiOiJKYXMgSHVqYW4iLCJpbWFnZSI6IiIsIm5hbWUiOiJKYXMgSHVqYW4gSG9vZGllIFBWQyBBbnRpIFJlbWJlcyBNYXJnb24iLCJubyI6MSwicHJpY2UiOjU1MDAwLCJ1cmwiOiJodHRwczovL3Muc2hvcGVlLmNvLmlkLzdBZ0ZJSUVGZDAifSx7ImNhdGVnb3J5IjoiSmFzIEh1amFuIiwiaW1hZ2UiOiIiLCJuYW1lIjoiSmFzIEh1amFuIFdhbml0YSBTZXRlbGFuIEVOSkVCRSIsIm5vIjoyLCJwcmljZSI6NzUwMDAsInVybCI6IiJ9XQ== halaman ini dengan file itu untuk menerbitkan daftarnya.", true);
+        });
+
+        document.getElementById("download-csv").addEventListener("click", function () {
+          var q = function (v) { return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"'; };
+          var lines = ["nomor,nama,harga,link,gambar,kategori"];
+          products.forEach(function (p) {
+            lines.push([p.no, q(p.name), p.price || "", q(p.url), q(p.image), q(p.category)].join(","));
+          });
+          download("produk.csv", lines.join("\n"), "text/csv");
+        });
+
+        document.getElementById("reset").addEventListener("click", function () {
+          products = initialProducts.slice();
+          resetFilters();
+          setStatus("Daftar dikembalikan ke daftar awal (" + products.length + " produk).", true);
+        });
+
+        /* ---------- Load published products.json if present ---------- */
+        function normalizeList(list) {
+          if (!Array.isArray(list)) return null;
+          var out = list.filter(function (p) { return p && p.name; }).map(function (p, i) {
+            return {
+              no: parseInt(p.no, 10) || (i + 1),
+              name: String(p.name),
+              price: parsePrice(p.price),
+              category: String(p.category || "Lainnya"),
+              url: /^https?:\/\//i.test(p.url || "") ? p.url : "",
+              image: /^https?:\/\//i.test(p.image || "") ? p.image : ""
+            };
+          });
+          return out.length ? out : null;
+        }
+
+        render();
+        fetch("data:application/json;base64,W3siY2F0ZWdvcnkiOiJKYXMgSHVqYW4iLCJpbWFnZSI6IiIsIm5hbWUiOiJKYXMgSHVqYW4gSG9vZGllIFBWQyBBbnRpIFJlbWJlcyBNYXJnb24iLCJubyI6MSwicHJpY2UiOjU1MDAwLCJ1cmwiOiJodHRwczovL3Muc2hvcGVlLmNvLmlkLzdBZ0ZJSUVGZDAifSx7ImNhdGVnb3J5IjoiSmFzIEh1amFuIiwiaW1hZ2UiOiIiLCJuYW1lIjoiSmFzIEh1amFuIFdhbml0YSBTZXRlbGFuIEVOSkVCRSIsIm5vIjoyLCJwcmljZSI6NzUwMDAsInVybCI6IiJ9XQ==", { cache: "no-store" })
+          .then(function (r) { if (!r.ok) throw new Error("no assets json"); return r.json(); })
+          .catch(function () {
+            return fetch("products.json", { cache: "no-store" })
+              .then(function (r) { if (!r.ok) throw new Error("no json"); return r.json(); });
+          })
+          .then(function (data) {
+            var list = normalizeList(data);
+            if (list) { products = list; initialProducts = list.slice(); render(); }
+          })
+          .catch(function () { /* keep embedded fallback */ });
+      })();
+    </script>
+  </body>
+</html>
